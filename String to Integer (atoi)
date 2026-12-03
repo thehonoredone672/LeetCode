@@ -1,0 +1,43 @@
+class Solution {
+    public int myAtoi(String s) {
+
+        // ---------- PART 1: SETUP ----------
+        int i = 0;                 // pointer/index that walks through the string
+        int n = s.length();        // how long the string is
+        int sign = 1;              // 1 means positive, -1 means negative
+        long result = 0;           // use 'long' so we can detect overflow before it happens
+
+        // ---------- PART 2: SKIP LEADING WHITESPACE ----------
+        while (i < n && s.charAt(i) == ' ') {
+            i++;                   // move forward while we see spaces
+        }
+
+        // ---------- PART 3: READ THE SIGN ----------
+        if (i < n && (s.charAt(i) == '+' || s.charAt(i) == '-')) {
+            if (s.charAt(i) == '-') {
+                sign = -1;         // remember it's negative
+            }
+            i++;                   // move past the sign character
+        }
+
+        // ---------- PART 4: READ THE DIGITS ----------
+        while (i < n && Character.isDigit(s.charAt(i))) {
+            int digit = s.charAt(i) - '0';   // convert char '5' into number 5
+
+            result = result * 10 + digit;    // "append" the digit to our number
+
+            // ---------- PART 5: OVERFLOW CHECK ----------
+            if (sign == 1 && result > Integer.MAX_VALUE) {
+                return Integer.MAX_VALUE;    // clamp to 2147483647
+            }
+            if (sign == -1 && -result < Integer.MIN_VALUE) {
+                return Integer.MIN_VALUE;    // clamp to -2147483648
+            }
+
+            i++;                   // move to the next character
+        }
+
+        // ---------- PART 6: RETURN FINAL ANSWER ----------
+        return (int) (sign * result);    // apply sign and convert long → int
+    }
+}
