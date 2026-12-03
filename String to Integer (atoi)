@@ -1,43 +1,54 @@
 class Solution {
     public int myAtoi(String s) {
+        int n = s.length();
+        int i = 0;
 
-        // ---------- PART 1: SETUP ----------
-        int i = 0;                 // pointer/index that walks through the string
-        int n = s.length();        // how long the string is
-        int sign = 1;              // 1 means positive, -1 means negative
-        long result = 0;           // use 'long' so we can detect overflow before it happens
-
-        // ---------- PART 2: SKIP LEADING WHITESPACE ----------
+        // 1) Skip leading spaces (only ' ')
         while (i < n && s.charAt(i) == ' ') {
-            i++;                   // move forward while we see spaces
+            i++;
         }
 
-        // ---------- PART 3: READ THE SIGN ----------
-        if (i < n && (s.charAt(i) == '+' || s.charAt(i) == '-')) {
+        // If string was only spaces, return 0
+        if (i == n) {
+            return 0;
+        }
+
+        // 2) Read optional sign
+        int sign = 1;
+        if (s.charAt(i) == '+' || s.charAt(i) == '-') {
             if (s.charAt(i) == '-') {
-                sign = -1;         // remember it's negative
+                sign = -1;
             }
-            i++;                   // move past the sign character
+            i++;
         }
 
-        // ---------- PART 4: READ THE DIGITS ----------
-        while (i < n && Character.isDigit(s.charAt(i))) {
-            int digit = s.charAt(i) - '0';   // convert char '5' into number 5
+        // 3) Read digits and build number, checking overflow BEFORE it happens
+        int result = 0;
+        while (i < n) {
+            char c = s.charAt(i);
 
-            result = result * 10 + digit;    // "append" the digit to our number
-
-            // ---------- PART 5: OVERFLOW CHECK ----------
-            if (sign == 1 && result > Integer.MAX_VALUE) {
-                return Integer.MAX_VALUE;    // clamp to 2147483647
-            }
-            if (sign == -1 && -result < Integer.MIN_VALUE) {
-                return Integer.MIN_VALUE;    // clamp to -2147483648
+            // If not a digit, stop reading
+            if (c < '0' || c > '9') {
+                break;
             }
 
-            i++;                   // move to the next character
+            int digit = c - '0';
+
+            // OVERFLOW CHECK: Will result * 10 + digit exceed Integer.MAX_VALUE?
+            // Integer.MAX_VALUE = 2147483647
+            // If result > 214748364, multiplying by 10 already overflows.
+            // If result == 214748364, we can only add digit 0-7 safely.
+            if (result > Integer.MAX_VALUE / 10 ||
+                (result == Integer.MAX_VALUE / 10 && digit > 7)) {
+                return (sign == 1) ? Integer.MAX_VALUE : Integer.MIN_VALUE;
+            }
+
+            // Safe to build the number
+            result = result * 10 + digit;
+            i++;
         }
 
-        // ---------- PART 6: RETURN FINAL ANSWER ----------
-        return (int) (sign * result);    // apply sign and convert long → int
+        // 4) Apply sign and return
+        return sign * result;
     }
 }
