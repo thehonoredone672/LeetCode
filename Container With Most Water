@@ -1,0 +1,26 @@
+class Solution {
+    public int maxArea(int[] height) {
+        int left = 0;                      // pointer at the start
+        int right = height.length - 1;     // pointer at the end
+        int maxArea = 0;                   // best area found so far
+
+        while (left < right) {
+            // 1) Compute the area for the current pair
+            int width = right - left;
+            int currentHeight = Math.min(height[left], height[right]);
+            int area = width * currentHeight;
+
+            // 2) Update the best answer
+            maxArea = Math.max(maxArea, area);
+
+            // 3) Move the pointer at the SHORTER line inward
+            if (height[left] < height[right]) {
+                left++;
+            } else {
+                right--;
+            }
+        }
+
+        return maxArea;
+    }
+}
