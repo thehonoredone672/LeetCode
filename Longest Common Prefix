@@ -1,0 +1,27 @@
+class Solution {
+    public String longestCommonPrefix(String[] strs) {
+        // Edge case: empty array
+        if (strs == null || strs.length == 0) {
+            return "";
+        }
+
+        // Use the first string as the reference
+        String first = strs[0];
+
+        // Scan each character position of the first string
+        for (int i = 0; i < first.length(); i++) {
+            char c = first.charAt(i);
+
+            // Compare this character against every other string at position i
+            for (int j = 1; j < strs.length; j++) {
+                // If string j is too short OR its char at i differs → stop
+                if (i >= strs[j].length() || strs[j].charAt(i) != c) {
+                    return first.substring(0, i);  // prefix is everything before i
+                }
+            }
+        }
+
+        // All characters of the first string matched in every string
+        return first;
+    }
+}
