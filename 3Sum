@@ -1,0 +1,64 @@
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+class Solution {
+    public List<List<Integer>> threeSum(int[] nums) {
+        List<List<Integer>> result = new ArrayList<>();
+
+        // 1) Sort the array — essential for two pointers and duplicate skipping
+        Arrays.sort(nums);
+        int n = nums.length;
+
+        // 2) Fix the first element of the triplet
+        for (int i = 0; i < n - 2; i++) {
+
+            // Early exit: if the smallest remaining number is > 0,
+            // no three numbers can sum to 0 (all would be positive)
+            if (nums[i] > 0) {
+                break;
+            }
+
+            // Skip duplicate values for the fixed element
+            if (i > 0 && nums[i] == nums[i - 1]) {
+                continue;
+            }
+
+            // 3) Two-pointer search for the other two elements
+            int left = i + 1;
+            int right = n - 1;
+            int target = -nums[i];
+
+            while (left < right) {
+                int sum = nums[left] + nums[right];
+
+                if (sum == target) {
+                    // Found a triplet
+                    result.add(Arrays.asList(nums[i], nums[left], nums[right]));
+
+                    // Skip duplicates for left pointer
+                    while (left < right && nums[left] == nums[left + 1]) {
+                        left++;
+                    }
+                    // Skip duplicates for right pointer
+                    while (left < right && nums[right] == nums[right - 1]) {
+                        right--;
+                    }
+
+                    // Move both pointers inward for the next pair
+                    left++;
+                    right--;
+
+                } else if (sum < target) {
+                    // Sum too small → need a bigger number → move left right
+                    left++;
+                } else {
+                    // Sum too big → need a smaller number → move right left
+                    right--;
+                }
+            }
+        }
+
+        return result;
+    }
+}
