@@ -1,0 +1,27 @@
+class Solution {
+    public ListNode removeNthFromEnd(ListNode head, int n) {
+        // 1) Create a dummy node pointing to the head
+        ListNode dummy = new ListNode(0, head);
+
+        // 2) Two pointers start at the dummy
+        ListNode fast = dummy;
+        ListNode slow = dummy;
+
+        // 3) Advance fast by n + 1 steps
+        for (int i = 0; i <= n; i++) {
+            fast = fast.next;
+        }
+
+        // 4) Move both until fast reaches null
+        while (fast != null) {
+            fast = fast.next;
+            slow = slow.next;
+        }
+
+        // 5) slow is now just before the target node — remove it
+        slow.next = slow.next.next;
+
+        // 6) Return the real head (dummy.next)
+        return dummy.next;
+    }
+}
