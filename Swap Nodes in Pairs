@@ -1,0 +1,28 @@
+class Solution {
+    public ListNode swapPairs(ListNode head) {
+        // 1) Dummy node before the head — uniform handling of head swaps
+        ListNode dummy = new ListNode(0, head);
+
+        // 2) prev points to the node just before the pair to swap
+        ListNode prev = dummy;
+
+        // 3) While there are at least TWO nodes after prev
+        while (prev.next != null && prev.next.next != null) {
+
+            // Identify the pair
+            ListNode first  = prev.next;          // first node of the pair
+            ListNode second = prev.next.next;     // second node of the pair
+
+            // 4) Rewire in the SAFE order
+            prev.next   = second;                 // (a) predecessor → second
+            first.next  = second.next;            // (b) first → whatever follows second
+            second.next = first;                  // (c) second → first
+
+            // 5) Move prev to the end of the swapped pair (which is `first`)
+            prev = first;
+        }
+
+        // 6) Return the real head
+        return dummy.next;
+    }
+}
