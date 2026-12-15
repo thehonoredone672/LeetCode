@@ -1,0 +1,43 @@
+class Solution {
+    public int strStr(String haystack, String needle) {
+        int n = haystack.length();
+        int m = needle.length();
+
+        // Edge case: empty needle → found at index 0
+        if (m == 0) {
+            return 0;
+        }
+
+        // 1) Build the LPS (Longest Proper Prefix which is also Suffix) array
+        int[] lps = new int[m];
+        for (int i = 1, j = 0; i < m; i++) {
+            // If mismatch, fall back using the LPS table
+            while (j > 0 && needle.charAt(i) != needle.charAt(j)) {
+                j = lps[j - 1];
+            }
+            // If match, advance j
+            if (needle.charAt(i) == needle.charAt(j)) {
+                j++;
+            }
+            lps[i] = j;
+        }
+
+        // 2) Search for needle in haystack using the LPS table
+        for (int i = 0, j = 0; i < n; i++) {
+            // If mismatch, fall back using the LPS table
+            while (j > 0 && haystack.charAt(i) != needle.charAt(j)) {
+                j = lps[j - 1];
+            }
+            // If match, advance j
+            if (haystack.charAt(i) == needle.charAt(j)) {
+                j++;
+            }
+            // Full match found
+            if (j == m) {
+                return i - m + 1;
+            }
+        }
+
+        return -1;
+    }
+}
