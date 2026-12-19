@@ -1,0 +1,37 @@
+class Solution {
+    public String countAndSay(int n) {
+        // Start with the base case
+        String current = "1";
+
+        // Build up to n by transforming n-1 times
+        for (int step = 2; step <= n; step++) {
+            current = readAloud(current);
+        }
+
+        return current;
+    }
+
+    // Helper: "read aloud" a string using run-length encoding
+    private String readAloud(String s) {
+        StringBuilder result = new StringBuilder();
+        int i = 0;
+        int len = s.length();
+
+        while (i < len) {
+            char c = s.charAt(i);
+            int count = 0;
+
+            // Count how many consecutive characters are equal to c
+            while (i < len && s.charAt(i) == c) {
+                count++;
+                i++;
+            }
+
+            // Append the count, then the character
+            result.append(count);
+            result.append(c);
+        }
+
+        return result.toString();
+    }
+}
