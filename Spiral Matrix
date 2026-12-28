@@ -14,35 +14,32 @@ class Solution {
         int right = matrix[0].length - 1;
 
         while (top <= bottom && left <= right) {
-            // 1) Traverse the top row (left → right)
+            // 1) Top row: left → right
             for (int col = left; col <= right; col++) {
                 result.add(matrix[top][col]);
             }
             top++;
+            if (top > bottom) break;
 
-            // 2) Traverse the right column (top → bottom)
-            if (top <= bottom) {
-                for (int row = top; row <= bottom; row++) {
-                    result.add(matrix[row][right]);
-                }
-                right--;
+            // 2) Right column: top → bottom
+            for (int row = top; row <= bottom; row++) {
+                result.add(matrix[row][right]);
             }
+            right--;
+            if (left > right) break;
 
-            // 3) Traverse the bottom row (right → left)
-            if (left <= right) {
-                for (int col = right; col >= left; col--) {
-                    result.add(matrix[bottom][col]);
-                }
-                bottom--;
+            // 3) Bottom row: right → left
+            for (int col = right; col >= left; col--) {
+                result.add(matrix[bottom][col]);
             }
+            bottom--;
+            if (top > bottom) break;
 
-            // 4) Traverse the left column (bottom → top)
-            if (top <= bottom) {
-                for (int row = bottom; row >= top; row--) {
-                    result.add(matrix[row][left]);
-                }
-                left++;
+            // 4) Left column: bottom → top
+            for (int row = bottom; row >= top; row--) {
+                result.add(matrix[row][left]);
             }
+            left++;
         }
 
         return result;
