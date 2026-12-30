@@ -1,0 +1,37 @@
+import java.util.ArrayList;
+import java.util.List;
+
+class Solution {
+    public String getPermutation(int n, int k) {
+        // 1) Precompute factorials 0! through n!
+        int[] factorial = new int[n + 1];
+        factorial[0] = 1;
+        for (int i = 1; i <= n; i++) {
+            factorial[i] = factorial[i - 1] * i;
+        }
+
+        // 2) Build the list of available numbers [1, 2, ..., n]
+        List<Integer> available = new ArrayList<>();
+        for (int i = 1; i <= n; i++) {
+            available.add(i);
+        }
+
+        // 3) Convert k to 0-indexed
+        k--;  // now k is 0-indexed
+
+        StringBuilder result = new StringBuilder();
+
+        // 4) Determine each digit
+        for (int pos = 0; pos < n; pos++) {
+            int remaining = n - pos;              // numbers left to place (including this position)
+            int blockSize = factorial[remaining - 1];  // permutations per block
+            int index = k / blockSize;            // which block
+            k = k % blockSize;                    // offset within block
+
+            result.append(available.get(index));  // pick the number
+            available.remove(index);              // remove it from available
+        }
+
+        return result.toString();
+    }
+}
